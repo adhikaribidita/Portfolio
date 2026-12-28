@@ -4,7 +4,7 @@ Welcome to my personal portfolio! This website showcases my background, technica
 
 ## 🌐 Live Website
 
-[Visit My Portfolio](https://bidita-adhikari-portfolio-adhikaribidita1.vercel.app/)
+[Visit My Portfolio](https://bidita-adhikari-portfolio.vercel.app/)
 
 ## 👩‍💻 About Me
 
@@ -39,7 +39,7 @@ I enjoy exploring new technologies and building practical solutions through cont
 
 - **GitHub:** [adhikaribidita](https://github.com/adhikaribidita)
 - **LinkedIn:** [Connect with me](https://www.linkedin.com/)
-- **Portfolio:** [Visit Website](https://bidita-adhikari-portfolio-adhikaribidita1.vercel.app/)
+- **Portfolio:** [Visit Website](https://bidita-adhikari-portfolio.vercel.app/)
 
 ---
 
