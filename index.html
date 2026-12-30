@@ -1,695 +1,212 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080a12">
-<title>Bidita Adhikari | AI & ML Engineer</title>
-
+<meta name="theme-color" content="#090b0e">
+<meta name="description" content="Bidita Adhikari — AI and Machine Learning engineering portfolio. Projects in computer vision, deep learning and applied AI.">
+<title>Bidita Adhikari — AI / ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root{
---bg:#080a12;
---panel:#101421;
---text:#f4f3f7;
---muted:#a3a7b6;
---accent:#ff725e;
---line:#ffffff1b;
---mono:'DM Mono',monospace;
---sans:'Manrope',sans-serif
-}
-
+:root{--bg:#090b0e;--ink:#f3f0e9;--muted:#a6a49e;--panel:#12161a;--panel2:#191e21;--line:#ffffff20;--orange:#ef623e;--lime:#d8ed62;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--display:"Space Grotesk",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-
-header{
-height:76px;
-position:fixed;
-z-index:10;
-inset:0 0 auto;
-background:#080a12eF;
-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--line)
-}
-
-nav{
-height:100%;
-display:flex;
-align-items:center;
-justify-content:space-between
-}
-
-.logo{font-size:22px;font-weight:800;letter-spacing:-1px}
-.logo span,.accent{color:var(--accent)}
-
-.navlinks{
-display:flex;
-gap:20px;
-font-size:12px;
-color:#c5c7d0
-}
-
-.navlinks a:hover{color:var(--accent)}
-
-.pill,.btn{
-display:inline-flex;
-align-items:center;
-gap:9px;
-border:1px solid #ff725e70;
-border-radius:999px;
-padding:12px 18px;
-font-size:12px;
-font-weight:700
-}
-
-.btn.primary{background:var(--accent);color:#170d0b}
-
-/* HERO SECTION */
-
-.hero{
-min-height:100svh;
-display:flex;
-align-items:center;
-position:relative;
-overflow:hidden;
-padding:120px 0 70px;
-background:
-radial-gradient(ellipse at 75% 45%,#ff725e20,transparent 35%),
-radial-gradient(ellipse at 10% 15%,#4541a522,transparent 30%)
-}
-
-.hero:after{
-content:"";
-position:absolute;
-inset:0;
-background-image:
-linear-gradient(#ffffff08 1px,transparent 1px),
-linear-gradient(90deg,#ffffff08 1px,transparent 1px);
-background-size:56px 56px;
-mask-image:linear-gradient(to bottom,black,transparent 85%);
-pointer-events:none
-}
-
-.hero-inner{
-position:relative;
-z-index:1;
-width:100%;
-max-width:1120px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:35px
-}
-
-.hero-text{
-flex:1;
-min-width:0
-}
-
-.hero-avatar{
-flex:0 0 340px;
-display:flex;
-align-items:center;
-justify-content:center
-}
-
-.hero-avatar img{
-display:block;
-width:100%;
-max-width:340px;
-height:auto;
-object-fit:contain;
-background:transparent
-}
-
-.eyebrow{
-font:12px var(--mono);
-letter-spacing:2px;
-color:var(--accent);
-text-transform:uppercase
-}
-
-.hero h1{
-font-size:clamp(46px,8vw,88px);
-line-height:1.02;
-letter-spacing:-5px;
-margin:22px 0
-}
-
-.hero p{
-max-width:620px;
-color:var(--muted);
-font-size:17px;
-line-height:1.8
-}
-
-.actions{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-top:30px
-}
-
-/* GENERAL SECTIONS */
-
-.section{
-padding:100px 0;
-border-top:1px solid var(--line)
-}
-
-.kicker{
-font:11px var(--mono);
-letter-spacing:2px;
-color:var(--accent);
-text-transform:uppercase
-}
-
-.heading{
-font-size:clamp(30px,5vw,48px);
-letter-spacing:-2px;
-margin:12px 0 30px
-}
-
-.lead{
-color:var(--muted);
-line-height:1.85;
-max-width:760px
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:16px
-}
-
-.card{
-background:linear-gradient(145deg,#151a29,#0d111c);
-border:1px solid var(--line);
-border-radius:18px;
-padding:26px
-}
-
-.card h3{margin:0 0 10px;font-size:20px}
-
-.card p{
-color:var(--muted);
-line-height:1.75;
-font-size:14px
-}
-
-.tags{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin-top:18px
-}
-
-.tag{
-font:10px var(--mono);
-color:#ffc0b5;
-border:1px solid #ff725e45;
-padding:7px 10px;
-border-radius:99px
-}
-
-.timeline{
-border-left:1px solid #ff725e77;
-padding-left:25px;
-margin-left:7px
-}
-
-.timeline .card{margin-bottom:16px}
-
-.meta{
-font:11px var(--mono);
-color:var(--accent);
-margin-bottom:10px
-}
-
-.contactline{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-top:24px
-}
-
-.contactline a{color:#ffc0b5}
-
-.form{
-display:grid;
-gap:12px;
-margin-top:20px
-}
-
-.form input,.form textarea{
-width:100%;
-background:#0a0e18;
-border:1px solid var(--line);
-border-radius:10px;
-padding:14px;
-color:white;
-font:14px var(--sans)
-}
-
-.form textarea{
-min-height:120px;
-resize:vertical
-}
-
-.form button{
-cursor:pointer;
-border:0;
-width:max-content
-}
-
-/* WHATSAPP BUTTON */
-
-.wa{
-position:fixed;
-right:24px;
-bottom:24px;
-z-index:30;
-width:60px;
-height:60px;
-border-radius:50%;
-background:#25D366;
-display:grid;
-place-items:center;
-box-shadow:0 8px 30px #0009;
-border:2px solid #ffffff55
-}
-
-.wa svg{
-width:32px;
-height:32px;
-fill:white
-}
-
-footer{
-padding:30px 0;
-color:var(--muted);
-font:11px var(--mono);
-border-top:1px solid var(--line)
-}
-
-/* RESPONSIVE DESIGN */
-
-@media(max-width:760px){
-
-.navlinks{display:none}
-
-.grid{grid-template-columns:1fr}
-
-.hero-inner{
-flex-direction:column;
-align-items:center;
-text-align:center;
-gap:25px
-}
-
-.hero-text{
-width:100%;
-text-align:center
-}
-
-.hero h1{letter-spacing:-2.5px}
-
-.hero p{
-font-size:15px;
-margin-left:auto;
-margin-right:auto
-}
-
-.hero-avatar{
-flex:0 0 auto;
-width:100%;
-max-width:240px;
-margin:0 auto
-}
-
-.hero-avatar img{
-max-width:240px
-}
-
-.actions{justify-content:center}
-
-.section{padding:75px 0}
-}
+button,input,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.mono{font:11px var(--mono);letter-spacing:2px;text-transform:uppercase}
+header{height:78px;position:fixed;z-index:30;inset:0 0 auto;background:#090b0edb;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 23px var(--display);letter-spacing:-1.5px}.brand b{color:var(--orange)}
+.navlinks{display:flex;align-items:center;gap:27px;color:#c1beb7;font-size:12px}
+.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--lime)}
+.nav-cta{border:1px solid #ef623e80;padding:12px 17px;font:11px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);font-size:22px;padding:8px 12px}
+.hero{min-height:790px;min-height:100svh;padding:145px 0 75px;position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.65;pointer-events:none}
+.hero:before{content:"";position:absolute;width:650px;height:650px;right:-150px;top:13%;border-radius:50%;background:radial-gradient(circle at 34% 35%,#d2e5a8 0 2%,#829b72 7%,#3d574b 18%,#1b2929 38%,#0b1114 63%,transparent 70%);filter:drop-shadow(0 0 55px #e65d3528);opacity:.7}
+.hero:after{content:"";position:absolute;width:760px;height:250px;right:-170px;top:43%;border:1px solid #ef623e40;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 35px #ef623e18,inset 0 0 35px #ef623e10}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow{display:flex;align-items:center;gap:13px;color:var(--lime);margin-bottom:30px}
+.eyebrow:before{content:"";width:42px;height:2px;background:var(--orange)}
+.hero h1{font:700 clamp(58px,9vw,112px)/.91 var(--display);letter-spacing:-7px;margin:0;max-width:760px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero h1 .orange{color:var(--orange)}
+.hero-copy{font-size:16px;line-height:1.85;color:#c0beb8;max-width:530px;margin:32px 0 0}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 22px;background:var(--orange);color:#100e0b;font:700 11px var(--mono);letter-spacing:1px;text-transform:uppercase;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px);background:var(--lime)}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero-meta{display:flex;gap:25px;margin-top:62px;flex-wrap:wrap}
+.metric{border-left:1px solid #ffffff30;padding-left:14px}.metric strong{display:block;font:600 23px var(--display)}.metric span{display:block;color:#888982;font:9px var(--mono);letter-spacing:1.5px;margin-top:5px}
+.hero-visual{position:relative;min-height:500px;display:grid;place-items:center}
+.visual-ring{position:absolute;width:min(440px,100%);aspect-ratio:1;border:1px solid #d8ed6238;border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 80px #ef623e10,inset 0 0 65px #d8ed6208}
+.visual-ring:before,.visual-ring:after{content:"";position:absolute;border:1px solid #ef623e50;border-radius:50%;inset:12% -8%;transform:rotate(48deg)}
+.visual-ring:after{inset:24% -15%;border-color:#ffffff20;transform:rotate(-34deg)}
+.character-wrap{position:relative;z-index:2;width:min(390px,88%);padding:20px;border:1px solid #ffffff28;background:linear-gradient(145deg,#202622b8,#0b0e10c9);box-shadow:18px 20px 0 #ef623e;transform:rotate(2deg)}
+.character-wrap img{width:100%;display:block;object-fit:contain;max-height:420px}
+.character-label{position:absolute;z-index:3;right:0;bottom:38px;background:var(--lime);color:#10120c;padding:12px 16px;font:10px var(--mono);letter-spacing:1px;text-transform:uppercase;transform:rotate(-4deg)}
+.visual-note{position:absolute;left:0;top:16%;font:10px var(--mono);color:#aaa99f;letter-spacing:1px;writing-mode:vertical-rl}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#8d8c85;font:10px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.scroll-cue:after{content:" ↓";color:var(--orange)}
+.section{padding:115px 0;border-bottom:1px solid var(--line);position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:48px}
+.section-index{color:var(--orange);margin-bottom:13px}
+h2{font:600 clamp(38px,6vw,68px)/.98 var(--display);letter-spacing:-3.5px;margin:0}
+h2 em{font-style:normal;color:var(--lime)}
+.section-intro{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:55px;align-items:stretch}
+.identity-card{background:#e9e5da;color:#151714;padding:34px;border-top:8px solid var(--orange);box-shadow:12px 13px 0 #252a27;display:flex;flex-direction:column;justify-content:space-between;min-height:410px}
+.identity-top{display:flex;align-items:center;gap:18px}
+.avatar-mark{width:78px;height:78px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#141611;font:700 26px var(--display);border:4px solid #151714}
+.identity-name{font:700 24px/.98 var(--display);text-transform:uppercase;letter-spacing:-1px}
+.identity-role{font:10px var(--mono);letter-spacing:1.5px;color:#b64c31;margin-top:8px}
+.identity-details{border-top:1px solid #15171430;border-bottom:1px solid #15171430;padding:22px 0;margin:28px 0;display:grid;gap:17px}
+.detail{display:flex;justify-content:space-between;gap:12px;font-size:11px}.detail span{font:10px var(--mono);letter-spacing:1px;color:#777970}.detail strong{text-align:right;font-size:11px}
+.identity-foot{font:10px var(--mono);letter-spacing:1px;color:#777970}
+.about-copy{display:flex;flex-direction:column;justify-content:center}
+.about-copy p{font-size:16px;line-height:1.95;color:#c0beb8;margin:0 0 18px}
+.skill-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip{border:1px solid #ffffff28;padding:9px 12px;color:#d2d0c8;font:10px var(--mono);letter-spacing:.3px}
+.chip.hot{border-color:#ef623e80;color:#ff987e}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
+.project:hover{transform:translateY(-5px);border-color:#ef623e90}
+.project.wide{grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr}
+.project-art{min-height:260px;position:relative;overflow:hidden;background:#11191a;display:grid;place-items:center}
+.project-art.flood{background:radial-gradient(ellipse at 48% 48%,#294d4d,#101b20 52%,#0b1115)}
+.project-art.flood:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:repeating-radial-gradient(ellipse at 45% 50%,transparent 0 13px,#d8ed6220 14px 15px),radial-gradient(circle at 30% 30%,#9dc3a5,#2c6260 40%,#101a21 72%);filter:drop-shadow(0 0 30px #62b8a144)}
+.scan{position:absolute;width:75%;height:1px;background:var(--lime);box-shadow:0 0 15px var(--lime);top:50%;animation:scan 4s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(-90px)}to{transform:translateY(90px)}}
+.project-art.skill{background:linear-gradient(135deg,#20242a,#111417)}
+.ui-window{width:75%;padding:17px;background:#e9e5da;color:#171916;box-shadow:12px 12px 0 #ef623e;transform:rotate(-3deg)}
+.ui-window small{font:9px var(--mono);letter-spacing:1px}.ui-window strong{display:block;font:600 25px var(--display);margin:15px 0}
+.ui-bars{display:grid;gap:8px}.ui-bars i{height:7px;background:#c4c0b5;display:block}.ui-bars i:nth-child(2){width:72%;background:#ef623e}.ui-bars i:nth-child(3){width:48%}
+.project-art.robot{background:radial-gradient(circle at 50% 45%,#3d3b29,#171b1a 60%)}
+.robot-glyph{font-size:105px;filter:grayscale(1);opacity:.8}
+.project-body{padding:28px}
+.project-meta{color:var(--lime);font:10px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
+.project h3{font:600 29px var(--display);letter-spacing:-1px;margin:13px 0}
+.project p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.project-tags span{font:9px var(--mono);color:#c8c6bd;border:1px solid #ffffff22;padding:7px 9px}
+.project-link{display:inline-block;margin-top:22px;color:var(--orange);font:10px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.journey-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.journey-card{min-height:220px;padding:24px;background:var(--panel);border-top:2px solid var(--orange)}
+.journey-card:nth-child(even){border-color:var(--lime)}
+.journey-card .num{color:#797b74;font:10px var(--mono)}
+.journey-card h3{font:600 19px var(--display);margin:34px 0 10px}
+.journey-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.timeline{border-left:1px solid #ef623e70;margin-left:8px;padding-left:28px;display:grid;gap:15px}
+.timeline-card{background:var(--panel);padding:25px 28px;position:relative;border:1px solid var(--line)}
+.timeline-card:before{content:"";position:absolute;width:10px;height:10px;background:var(--lime);border-radius:50%;left:-34px;top:31px;box-shadow:0 0 0 5px #d8ed621c}
+.timeline-card .date{font:10px var(--mono);color:var(--orange);letter-spacing:1px}
+.timeline-card h3{font:600 21px var(--display);margin:10px 0}
+.timeline-card p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+.contact-panel{background:var(--lime);color:#10130c;padding:clamp(30px,6vw,70px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}
+.contact-panel h2{max-width:650px}.contact-panel h2 em{color:var(--orange)}
+.contact-panel p{font-size:13px;line-height:1.8;max-width:490px;color:#454a38}
+.contact-links{display:flex;gap:10px;flex-wrap:wrap}
+.contact-links a{background:#10130c;color:#f3f0e9;padding:15px 18px;font:10px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:700px}
+.contact-form input,.contact-form textarea{width:100%;background:#f3f0e9;border:1px solid #10130c30;padding:14px;color:#111;font:12px var(--sans)}
+.contact-form textarea{grid-column:1/-1;min-height:100px;resize:vertical}
+.contact-form button{justify-self:start;border:0;background:var(--orange);color:#111;padding:14px 18px;font:700 10px var(--mono);letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+footer{padding:27px 0;color:#85867f;font:10px var(--mono);letter-spacing:1px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.wa{position:fixed;right:22px;bottom:22px;z-index:25;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#25d366;box-shadow:0 8px 25px #0008;border:2px solid #ffffff50}
+.wa svg{width:28px;height:28px;fill:#fff}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr  .8fr;gap:10px}.hero h1{font-size:clamp(54px,10vw,88px)}.hero-visual{min-height:390px}.journey-grid{grid-template-columns:1fr 1fr}.about-grid{gap:30px}.project.wide{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.wrap{width:min(100% - 34px,560px)}header{height:68px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#090b0e;padding:20px 24px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}.hero{padding:120px 0 65px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:15px}.hero h1{font-size:clamp(58px,16vw,88px);letter-spacing:-4px}.hero-copy{font-size:14px;margin-top:22px}.hero-meta{margin-top:38px;gap:18px}.metric strong{font-size:19px}.hero-visual{min-height:350px;margin-top:10px}.visual-ring{width:300px}.character-wrap{width:260px}.character-wrap img{max-height:290px}.visual-note{left:3%;top:10%}.character-label{right:2%;bottom:25px}.scroll-cue{display:none}.section{padding:78px 0}.section-head{display:block;margin-bottom:30px}.section-intro{margin-top:18px}.about-grid{grid-template-columns:1fr}.identity-card{min-height:360px}.about-copy p{font-size:14px}.projects{grid-template-columns:1fr}.project.wide{grid-column:auto;display:flex;flex-direction:column}.project-art{min-height:230px}.journey-grid{grid-template-columns:1fr 1fr}.journey-card{min-height:190px;padding:17px}.journey-card h3{font-size:16px;margin-top:25px}.contact-panel{grid-template-columns:1fr}.contact-panel h2{font-size:43px}.contact-form{grid-template-columns:1fr}.contact-form textarea{grid-column:auto}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
+@media(max-width:380px){.journey-grid{grid-template-columns:1fr}.hero h1{font-size:55px}.hero-meta{gap:12px}.metric{padding-left:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-
-<header>
-<nav class="wrap">
-<a class="logo" href="#home">BA<span>.</span></a>
-
-<div class="navlinks">
-<a href="#about">About</a>
-<a href="#projects">Projects</a>
-<a href="#journey">Journey</a>
-<a href="#education">Education</a>
-<a href="#internship">Internship</a>
-<a href="#contact">Contact</a>
-</div>
-
-<a class="pill" href="#contact">Let's connect ↗</a>
-</nav>
-</header>
-
+<header><nav class="nav wrap">
+<a class="brand" href="#home">BA<b>.</b></a>
+<div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<a class="nav-cta" href="#contact">Let's connect ↗</a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</nav></header>
 <main>
-
-<!-- HERO SECTION -->
-
 <section class="hero" id="home">
-
-<div class="wrap hero-inner">
-
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap hero-grid">
 <div class="hero-text">
-
-<div class="eyebrow">Portfolio / 2026</div>
-
-<h1>
-Bidita<br>
-<span class="accent">Adhikari.</span>
-</h1>
-
-<p>
-Final-year B.Tech student in Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning. Interested in building practical AI solutions through machine learning, deep learning and computer vision.
-</p>
-
-<div class="actions">
-<a class="btn primary" href="#projects">Explore my work ↘</a>
-<a class="btn" href="#contact">Get in touch</a>
+<div class="eyebrow mono">AI / ML ENGINEERING · PORTFOLIO 2026</div>
+<h1>Curious<br>mind. <span class="outline">Real</span><br><span class="orange">impact.</span></h1>
+<p class="hero-copy">Hi, I'm Bidita. A final-year Computer Science and Engineering student specialising in Artificial Intelligence and Machine Learning. I build practical solutions with deep learning, computer vision and a little bit of curiosity.</p>
+<div class="hero-actions"><a class="btn" href="#projects">Explore my work ↘</a><a class="btn secondary" href="#contact">Get in touch ↗</a></div>
+<div class="hero-meta">
+<div class="metric"><strong>03</strong><span>SELECTED PROJECTS</span></div>
+<div class="metric"><strong>AI + ML</strong><span>FOCUS AREA</span></div>
+<div class="metric"><strong>2027</strong><span>GRADUATING</span></div>
 </div>
-
 </div>
-
-<div class="hero-avatar">
-<img
-src="./animated-waving-character.gif"
-alt="Animated waving character"
->
+<div class="hero-visual">
+<div class="visual-ring"></div><div class="visual-note">A HUMAN BEHIND THE MODELS · 001</div>
+<div class="character-wrap"><img src="./animated-waving-character.gif" alt="Animated 3D-style character representing Bidita"></div>
+<div class="character-label">Your AI / ML person ↗</div>
 </div>
-
-</div>
+</div><div class="scroll-cue">Scroll to explore</div>
 </section>
-
-<!-- ABOUT -->
-
-<section class="section" id="about">
-<div class="wrap">
-
-<div class="kicker">01 / About</div>
-
-<h2 class="heading">
-Curious by nature.<br>
-<span class="accent">Driven by building.</span>
-</h2>
-
-<p class="lead">
-I am a final-year B.Tech CSE student specialising in AI and ML at Adamas University. I enjoy exploring how intelligent systems can solve real-world problems, especially through image segmentation, computer vision and applied machine learning. I am currently looking for fresher opportunities in AI engineering and related roles.
-</p>
-
-<div class="tags">
-<span class="tag">Python</span>
-<span class="tag">Machine Learning</span>
-<span class="tag">Deep Learning</span>
-<span class="tag">Computer Vision</span>
-<span class="tag">PyTorch</span>
-<span class="tag">SQL</span>
-<span class="tag">React</span>
-<span class="tag">FastAPI</span>
-</div>
-
-</div>
-</section>
-
-<!-- PROJECTS -->
-
-<section class="section" id="projects">
-<div class="wrap">
-
-<div class="kicker">02 / Selected work</div>
-
-<h2 class="heading">
-Projects that turn ideas<br>
-into <span class="accent">working systems.</span>
-</h2>
-
-<div class="grid">
-
-<article class="card">
-<div class="meta">01 / AI + COMPUTER VISION</div>
-<h3>HydroTech</h3>
-
-<p>
-An AI-powered flood detection platform that segments flood regions from satellite imagery. Built with a U-Net++ model and EfficientNet-B3 encoder, with a web interface for visualising results.
-</p>
-
-<div class="tags">
-<span class="tag">PyTorch</span>
-<span class="tag">U-Net++</span>
-<span class="tag">EfficientNet-B3</span>
-<span class="tag">FastAPI</span>
-<span class="tag">Three.js</span>
-</div>
-
-<p>
-<a class="accent" href="https://github.com/adhikaribidita" target="_blank" rel="noreferrer">View GitHub ↗</a>
-</p>
-</article>
-
-<article class="card">
-<div class="meta">02 / NLP + CAREER TECH</div>
-<h3>Skillora</h3>
-
-<p>
-A resume-based skill gap analyser that extracts skills, compares them with a target role and generates a structured learning roadmap with progress indicators.
-</p>
-
-<div class="tags">
-<span class="tag">Streamlit</span>
-<span class="tag">Gemini API</span>
-<span class="tag">PyPDF2</span>
-<span class="tag">NLP</span>
-</div>
-</article>
-
-<article class="card">
-<div class="meta">03 / EMBEDDED + ROBOTICS</div>
-<h3>Gesture-Controlled Robotic Arm</h3>
-
-<p>
-A six-axis robotic arm controlled through a wearable gesture interface using an IMU, flex sensors, Bluetooth communication and servo motors.
-</p>
-
-<div class="tags">
-<span class="tag">Embedded Systems</span>
-<span class="tag">Bluetooth</span>
-<span class="tag">IMU</span>
-<span class="tag">Servo Motors</span>
-</div>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- TECHNICAL JOURNEY -->
-
-<section class="section" id="journey">
-<div class="wrap">
-
-<div class="kicker">03 / Technical journey</div>
-
-<h2 class="heading">
-Learning through <span class="accent">building.</span>
-</h2>
-
-<div class="grid">
-
-<article class="card">
-<h3>Programming & data</h3>
-<p>Python, C, Java, SQL, data handling and problem-solving fundamentals.</p>
-</article>
-
-<article class="card">
-<h3>AI & machine learning</h3>
-<p>Machine learning concepts, neural networks, CNNs, model evaluation and practical experimentation.</p>
-</article>
-
-<article class="card">
-<h3>Deep learning & vision</h3>
-<p>PyTorch, image segmentation, U-Net++, transfer learning and computer vision workflows.</p>
-</article>
-
-<article class="card">
-<h3>Development tools</h3>
-<p>Streamlit, FastAPI, React, GitHub, Jupyter Notebook and API integration.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- EDUCATION -->
-
-<section class="section" id="education">
-<div class="wrap">
-
-<div class="kicker">04 / Education</div>
-
-<h2 class="heading">
-Academic <span class="accent">background.</span>
-</h2>
-
+<section class="section" id="about"><div class="wrap">
+<div class="section-head reveal"><div><div class="section-index mono">01 / WHO I AM</div><h2>More than a<br><em>list of skills.</em></h2></div><p class="section-intro">A little context about the person behind the projects, experiments and lines of code.</p></div>
+<div class="about-grid">
+<div class="identity-card reveal"><div><div class="identity-top"><div class="avatar-mark">BA</div><div><div class="identity-name">Bidita<br>Adhikari</div><div class="identity-role">CSE · ARTIFICIAL INTELLIGENCE & ML</div></div></div>
+<div class="identity-details"><div class="detail"><span>BASED IN</span><strong>INDIA</strong></div><div class="detail"><span>EDUCATION</span><strong>B.TECH · CSE AIML</strong></div><div class="detail"><span>GRADUATION</span><strong>2027 · EXPECTED</strong></div><div class="detail"><span>INTERESTS</span><strong>AI · VISION · DEEP LEARNING</strong></div></div></div><div class="identity-foot">PROFILE / 001 — BUILDING WITH PURPOSE</div></div>
+<div class="about-copy reveal"><p>I'm currently pursuing my B.Tech in Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning at Adamas University.</p><p>I'm especially interested in how intelligent systems can understand visual data and solve real-world problems. My work so far includes satellite-image flood segmentation, resume-based skill analysis and gesture-controlled robotics.</p><p>I enjoy learning by building, testing ideas, figuring out what breaks, and making the next version better. I'm currently exploring fresher opportunities in AI engineering and related roles.</p>
+<div class="skill-cloud"><span class="chip hot">Python</span><span class="chip">PyTorch</span><span class="chip">Computer Vision</span><span class="chip">Deep Learning</span><span class="chip">Machine Learning</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span></div></div>
+</div></div></section>
+<section class="section" id="projects"><div class="wrap">
+<div class="section-head reveal"><div><div class="section-index mono">02 / SELECTED WORK</div><h2>Ideas turned<br>into <em>systems.</em></h2></div><p class="section-intro">A selection of projects where I explored AI, visual intelligence and the connection between software and the physical world.</p></div>
+<div class="projects">
+<article class="project wide reveal"><div class="project-art flood"><div class="scan"></div></div><div class="project-body"><div class="project-meta">01 / AI · COMPUTER VISION</div><h3>HydroTech</h3><p>An AI-powered flood detection platform that segments flood regions from satellite imagery. Built around a U-Net++ architecture with an EfficientNet-B3 encoder, with a web interface for visualising segmentation results.</p><div class="project-tags"><span>PyTorch</span><span>U-Net++</span><span>EfficientNet-B3</span><span>FastAPI</span><span>Three.js</span></div><a class="project-link" href="https://github.com/adhikaribidita" target="_blank" rel="noreferrer">Explore GitHub ↗</a></div></article>
+<article class="project reveal"><div class="project-art skill"><div class="ui-window"><small>SKILLORA / ROLE ANALYSIS</small><strong>Skill gap<br>overview.</strong><div class="ui-bars"><i></i><i></i><i></i></div></div></div><div class="project-body"><div class="project-meta">02 / NLP · CAREER TECH</div><h3>Skillora</h3><p>A resume-based skill gap analyser that extracts skills, compares them with a target role and generates a structured learning roadmap with progress indicators.</p><div class="project-tags"><span>Streamlit</span><span>Gemini API</span><span>PyPDF2</span><span>NLP</span></div></div></article>
+<article class="project reveal"><div class="project-art robot"><div class="robot-glyph">⚙</div></div><div class="project-body"><div class="project-meta">03 / EMBEDDED · ROBOTICS</div><h3>Gesture-Controlled Robotic Arm</h3><p>A six-axis robotic arm controlled through a wearable gesture interface using an IMU, flex sensors, Bluetooth communication and servo motors.</p><div class="project-tags"><span>Embedded Systems</span><span>Bluetooth</span><span>IMU</span><span>Servo Motors</span></div></div></article>
+</div></div></section>
+<section class="section" id="journey"><div class="wrap">
+<div class="section-head reveal"><div><div class="section-index mono">03 / TOOLKIT</div><h2>Things I use<br>to <em>make things.</em></h2></div><p class="section-intro">A growing toolkit shaped by coursework, projects, experimentation and hands-on practice.</p></div>
+<div class="journey-grid">
+<article class="journey-card reveal"><div class="num">01 — PROGRAMMING</div><h3>Code & data</h3><p>Python, C, Java, SQL, data handling and programming fundamentals.</p></article>
+<article class="journey-card reveal"><div class="num">02 — INTELLIGENCE</div><h3>AI & machine learning</h3><p>Machine learning concepts, neural networks, CNNs, model evaluation and experimentation.</p></article>
+<article class="journey-card reveal"><div class="num">03 — VISUAL SYSTEMS</div><h3>Deep learning & vision</h3><p>PyTorch, image segmentation, U-Net++, transfer learning and computer vision workflows.</p></article>
+<article class="journey-card reveal"><div class="num">04 — DEVELOPMENT</div><h3>Tools & frameworks</h3><p>Streamlit, FastAPI, React, GitHub, Jupyter Notebook and API integration.</p></article>
+</div></div></section>
+<section class="section" id="experience"><div class="wrap">
+<div class="section-head reveal"><div><div class="section-index mono">04 / EXPERIENCE & EDUCATION</div><h2>Learning by<br><em>doing.</em></h2></div><p class="section-intro">The academic foundations and practical experiences that have shaped my technical journey.</p></div>
 <div class="timeline">
-
-<article class="card">
-<div class="meta">2023 - 2027 / EXPECTED</div>
-<h3>B.Tech, Computer Science & Engineering</h3>
-<p>
-Specialisation in Artificial Intelligence and Machine Learning<br>
-Adamas University<br>
-CGPA: 8.21 (latest reported)
-</p>
-</article>
-
-<article class="card">
-<div class="meta">HIGHER SECONDARY</div>
-<h3>Class XII</h3>
-<p>Shrimanta Shankar Academy, CBSE · 82%</p>
-</article>
-
-<article class="card">
-<div class="meta">SECONDARY</div>
-<h3>Class X</h3>
-<p>Shrimanta Shankar Academy, CBSE · 91%</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- INTERNSHIP -->
-
-<section class="section" id="internship">
-<div class="wrap">
-
-<div class="kicker">05 / Industry experience</div>
-
-<h2 class="heading">
-Internship <span class="accent">experience.</span>
-</h2>
-
-<article class="card">
-
-<div class="meta">CMERI, DURGAPUR / 2026</div>
-
-<h3>Deep Learning & Image Segmentation Intern</h3>
-
-<p>
-Worked on melt-pool image segmentation using deep learning. Prepared polygon annotations with LabelMe and explored U-Net++ based segmentation workflows using PyTorch, with a focus on identifying melt-pool regions in process images.
-</p>
-
-<div class="tags">
-<span class="tag">PyTorch</span>
-<span class="tag">U-Net++</span>
-<span class="tag">Image Segmentation</span>
-<span class="tag">LabelMe</span>
-</div>
-
-</article>
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="section" id="contact">
-<div class="wrap">
-
-<div class="kicker">06 / Contact</div>
-
-<h2 class="heading">
-Let's build something<br>
-<span class="accent">meaningful.</span>
-</h2>
-
-<p class="lead">
-I am open to fresher opportunities in AI engineering and related roles. I would be glad to connect, learn and contribute.
-</p>
-
-<div class="contactline">
-<a href="tel:+919957004233">☎ +91 99570 04233</a>
-<a href="https://github.com/adhikaribidita" target="_blank" rel="noreferrer">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/bidita-adhikari-9534bb28b" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-</div>
-
-<form class="form" id="queryForm">
-
-<input id="qname" placeholder="Your name" required>
-
-<input id="qemail" type="email" placeholder="Your email" required>
-
-<input id="qsubject" placeholder="Subject">
-
-<textarea id="qmessage" placeholder="Tell me a little about your query..." required></textarea>
-
-<button class="btn primary" type="submit">Send via WhatsApp ↗</button>
-
-</form>
-
-</div>
-</section>
-
+<article class="timeline-card reveal"><div class="date">2026 / CMERI · DURGAPUR</div><h3>Deep Learning & Image Segmentation Intern</h3><p>Worked on melt-pool image segmentation using deep learning. Prepared polygon annotations with LabelMe and explored U-Net++ based segmentation workflows using PyTorch, focusing on identifying melt-pool regions in process images.</p><div class="project-tags"><span>PyTorch</span><span>U-Net++</span><span>LabelMe</span><span>Image Segmentation</span></div></article>
+<article class="timeline-card reveal"><div class="date">2023 — 2027 / EXPECTED</div><h3>B.Tech · Computer Science & Engineering</h3><p>Specialisation in Artificial Intelligence and Machine Learning · Adamas University · CGPA: 8.21 (latest reported).</p></article>
+<article class="timeline-card reveal"><div class="date">HIGHER SECONDARY</div><h3>Class XII · CBSE</h3><p>Shrimanta Shankar Academy · 82%.</p></article>
+<article class="timeline-card reveal"><div class="date">SECONDARY</div><h3>Class X · CBSE</h3><p>Shrimanta Shankar Academy · 91%.</p></article>
+</div></div></section>
+<section class="section" id="contact"><div class="wrap">
+<div class="contact-panel reveal"><div><div class="mono" style="color:#59613b;margin-bottom:17px">05 / LET'S CONNECT</div><h2>Have an idea?<br><em>Let's make it real.</em></h2><p>I'm open to fresher opportunities in AI engineering and related roles. If you'd like to discuss a project, opportunity or collaboration, I'd be happy to connect.</p>
+<form class="contact-form" id="queryForm"><input id="qname" placeholder="Your name" required><input id="qemail" type="email" placeholder="Your email" required><textarea id="qmessage" placeholder="Tell me a little about your query..." required></textarea><button type="submit">Send a message ↗</button></form></div><div class="contact-links"><a href="https://github.com/adhikaribidita" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/bidita-adhikari-9534bb28b" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="tel:+919957004233">Call ↗</a></div></div>
+</div></section>
 </main>
-
-<footer>
-<div class="wrap">
-© 2026 Bidita Adhikari · Designed with curiosity.
-</div>
-</footer>
-
-<!-- WHATSAPP FLOATING BUTTON -->
-
-<a
-class="wa"
-href="https://wa.me/919957004233?text=Hi%20Bidita%2C%20I%20visited%20your%20portfolio."
-target="_blank"
-rel="noreferrer"
-aria-label="Chat on WhatsApp"
->
-
-<svg viewBox="0 0 32 32" aria-hidden="true">
-<path d="M16 .8A15 15 0 0 0 3.1 23.5L1 31l7.7-2A15 15 0 1 0 16 .8zm0 27.4a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.4 12.4 0 1 1 16 28.2zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/>
-</svg>
-
-</a>
-
+<footer><div class="wrap footer-inner"><span>© 2026 BIDITA ADHIKARI · BUILT WITH CURIOSITY.</span><span>AI / ML · COMPUTER VISION · CONTINUOUSLY LEARNING</span></div></footer>
+<a class="wa" href="https://wa.me/919957004233?text=Hi%20Bidita%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 .8A15 15 0 0 0 3.1 23.5L1 31l7.7-2A15 15 0 1 0 16 .8zm0 27.4a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.4 12.4 0 1 1 16 28.2zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/></svg></a>
 <script>
-document.getElementById('queryForm').addEventListener('submit',function(e){
-e.preventDefault();
-
-const n=document.getElementById('qname').value;
-const em=document.getElementById('qemail').value;
-const s=document.getElementById('qsubject').value;
-const m=document.getElementById('qmessage').value;
-
-const text='Hello Bidita, I have a query from your portfolio.%0AName: '
-+encodeURIComponent(n)
-+'%0AEmail: '+encodeURIComponent(em)
-+'%0ASubject: '+encodeURIComponent(s)
-+'%0AMessage: '+encodeURIComponent(m);
-
-window.open('https://wa.me/919957004233?text='+text,'_blank');
-});
+const menuBtn=document.getElementById('menuBtn');
+const navlinks=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰'});
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let points=[];
+function resizeStars(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=canvas.clientWidth*dpr;canvas.height=canvas.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:Math.floor(canvas.clientWidth/8)},()=>({x:Math.random()*canvas.clientWidth,y:Math.random()*canvas.clientHeight,r:Math.random()*1.2+.25,a:Math.random()*.55+.15,s:Math.random()*.2+.04}))}
+function drawStars(){ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);points.forEach(p=>{p.a+=p.s*.01;ctx.globalAlpha=.25+Math.abs(Math.sin(p.a))*.5;ctx.fillStyle='#e9e5da';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(drawStars)}
+resizeStars();drawStars();window.addEventListener('resize',resizeStars);
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('queryForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('qname').value;const em=document.getElementById('qemail').value;const m=document.getElementById('qmessage').value;const msg='Hello Bidita, I have a query from your portfolio.%0AName: '+encodeURIComponent(n)+'%0AEmail: '+encodeURIComponent(em)+'%0AMessage: '+encodeURIComponent(m);window.open('https://wa.me/919957004233?text='+msg,'_blank')});
 </script>
-
 </body>
 </html>
